@@ -1,0 +1,68 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "enable-logging",
+  "Metadata": {
+    "entryPointPosition": { "x": 40, "y": 40 },
+    "ActionMetadata": {
+      "enable-logging": { "position": { "x": 149.6, "y": 58.4 } },
+      "invoke-vanity-lambda": { "position": { "x": 404.8, "y": 60 } },
+      "play-vanity": { "position": { "x": 674.4, "y": 60 } },
+      "play-error": { "position": { "x": 676, "y": 284.8 } },
+      "disconnect": { "position": { "x": 992, "y": 248 } }
+    }
+  },
+  "Actions": [
+    {
+      "Identifier": "enable-logging",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Parameters": { "FlowLoggingBehavior": "Enabled" },
+      "Transitions": { "NextAction": "invoke-vanity-lambda" }
+    },
+    {
+      "Identifier": "invoke-vanity-lambda",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "__VANITY_LAMBDA_ARN__",
+        "InvocationTimeLimitSeconds": "8"
+      },
+      "Transitions": {
+        "NextAction": "play-vanity",
+        "Errors": [
+          { "NextAction": "play-error", "ErrorType": "NoMatchingError" }
+        ]
+      }
+    },
+    {
+      "Identifier": "play-vanity",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "SSML": "<speak>$.External.vanitySpeech</speak>"
+      },
+      "Transitions": {
+        "NextAction": "disconnect",
+        "Errors": [
+          { "NextAction": "disconnect", "ErrorType": "NoMatchingError" }
+        ]
+      }
+    },
+    {
+      "Identifier": "play-error",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Sorry, we could not generate vanity numbers right now. Please try again later. Goodbye."
+      },
+      "Transitions": {
+        "NextAction": "disconnect",
+        "Errors": [
+          { "NextAction": "disconnect", "ErrorType": "NoMatchingError" }
+        ]
+      }
+    },
+    {
+      "Identifier": "disconnect",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {}
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# CDK
+infra/cdk.out/
+cdk.out/
+*.js.map
+
+# Caveman memory backups
+*.original.md
+
+# Env / secrets
+.env
+.env.*
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs / coverage
+coverage/
+*.log
+
+# Claude local settings
+.claude/settings.local.json

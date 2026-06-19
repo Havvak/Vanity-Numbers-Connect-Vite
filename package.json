@@ -1,0 +1,40 @@
+{
+  "name": "ttec-vanity-numbers",
+  "version": "1.0.0",
+  "description": "Amazon Connect vanity-number converter: Lambda + contact flow + DynamoDB, deployed with AWS CDK.",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "bootstrap": "cd infra && npx cdk bootstrap",
+    "synth": "npm --prefix web run build && cd infra && npx cdk synth -c instanceAlias=ttec-vanity-demo",
+    "diff": "npm --prefix web run build && cd infra && npx cdk diff -c instanceAlias=ttec-vanity-demo",
+    "deploy": "npm --prefix web run build && cd infra && npx cdk deploy -c instanceAlias=ttec-vanity-demo --require-approval never",
+    "destroy": "cd infra && npx cdk destroy -c instanceAlias=ttec-vanity-demo"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.658.0",
+    "@aws-sdk/lib-dynamodb": "^3.658.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "@types/aws-lambda": "^8.10.145",
+    "@types/jest": "^29.5.13",
+    "@types/node": "^20.16.0",
+    "esbuild": "^0.23.0",
+    "eslint": "^9.13.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.11.0"
+  },
+  "allowScripts": {
+    "esbuild@0.23.1": true
+  }
+}
