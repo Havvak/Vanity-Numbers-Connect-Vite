@@ -1,4 +1,4 @@
-# TTEC Vanity Numbers
+# Vanity Numbers Connect Vite
 
 Convert an inbound caller's phone number into memorable **vanity numbers** (e.g. `1-800-FLOWERS`),
 persist the best 5 to DynamoDB, and read the top 3 back to the caller through an **Amazon Connect**
