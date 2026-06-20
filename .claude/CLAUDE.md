@@ -53,7 +53,7 @@ number in the console).
   scan. Vanity Lambda has `grantWriteData` only; web read Lambda is granted exactly `dynamodb:Query` (not
   `grantReadData`) on the table + `/index/*`.
 
-- **Connect response contract.** Connect silently drops non-string / nested return values, so the handler
+- **Connect response contract.** Connect lambda configured for string map and not JSON return, so the handler
   returns a **flat string map** (`vanity1..3`, `vanitySpeech`, `count`). The Lambda builds the *entire*
   spoken script (greeting + each option + goodbye) as SSML in one `vanitySpeech`; the flow only speaks
   `<speak>$.External.vanitySpeech</speak>`. Wording adapts to option count (0/1/2/3) — don't push wording
